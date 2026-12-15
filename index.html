@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Home Home</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background-color: #f0f0f0;
+      height: 100%;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      height: 100vh;
+    }
+
+    .link-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .link-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+    }
+
+    .emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="root"></div>
+  <script>
+    const links = [
+      { url: "https://old.reddit.com/r/formuladank", title: "FormulaDank 🏎️", emoji: "🤣" },
+      { url: "https://old.reddit.com/r/formula1", title: "Formula 1 🏁", emoji: "🏁" },
+      { url: "https://greg-dryke.github.io/vals-pages/weather/", title: "NWS Weather", emoji: "⛈️" },
+      { url: "https://greg-dryke.github.io/vals-pages/creek/", title: "Minnehaha Flow Rate", emoji: "🌊" },
+      { url: "https://fb-links.dryke.space", title: "Facebook", emoji: "👥" },
+      { url: "https://greg-dryke.github.io/vals-pages/sourdough/", title: "Sourdough", emoji: "🍞" },
+      {
+        url: "https://www.inaturalist.org/observations?d1=2026-02-02&d2=2026-07-01&nelat=48.44208731019614&nelng=-81.6563747601836&q=Morchella&subview=map&swlat=38.8206049504919&swlng=-98.4984157758086&iconic_taxa=Fungi",
+        title: "Morel Tracker",
+        emoji: "🍄‍🟫",
+      },
+      { url: "https://f1calendar.com/", title: "F1 Calendar", emoji: "📅" },
+      // TODO: update once the notes app moves to Cloudflare
+      { url: "https://greg_dryke-notelist.web.val.run/", title: "Notes List", emoji: "🗒️" },
+      { url: "https://www.goodreads.com/review/list/117230908-greg-d?shelf=to-read", title: "Books to Get", emoji: "📚" },
+      { url: "http://192.168.8.1", title: "Travel Router Portal", emoji: "🛜" },
+      { url: "https://www.visitcookcounty.com/webcams/", title: "Cook County Webcams 📹", emoji: "🌄" },
+      { url: "https://i.redd.it/ou9vo358by2c1.png", title: "Flashlight Manual", emoji: "🔦" },
+      {
+        url: "https://www.opticsplanet.com/i/pdf/opplanet-black-diamond-wiz-headlamp-manual-pdf.pdf",
+        title: "Kid Headlamp Manual (combine with flashlight)",
+        emoji: "🏮",
+      },
+    ];
+
+    const root = document.getElementById("root");
+    for (const link of links) {
+      const a = document.createElement("a");
+      a.href = link.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "link-box";
+      const emoji = document.createElement("span");
+      emoji.className = "emoji";
+      emoji.textContent = link.emoji;
+      const title = document.createElement("span");
+      title.className = "title";
+      title.textContent = link.title;
+      a.append(emoji, title);
+      root.append(a);
+    }
+  </script>
+</body>
+</html>
